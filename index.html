@@ -10,6 +10,19 @@
 </style>
 </head>
 <body>
-<video src="multi_elves_animated.mp4" autoplay muted loop playsinline></video>
+<video id="v" src="multi_elves_animated.mp4" autoplay muted loop playsinline preload="auto"></video>
+<script>
+  var v = document.getElementById('v');
+  v.muted = true;
+  function go() { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+  v.addEventListener('canplay', go);
+  v.addEventListener('ended', function () { v.currentTime = 0; go(); });
+  setInterval(go, 1000);
+  go();
+  // Pressing any remote key (or clicking) turns the sound on.
+  function sound() { v.muted = false; go(); }
+  document.addEventListener('keydown', sound);
+  document.addEventListener('click', sound);
+</script>
 </body>
 </html>
